@@ -1,0 +1,72 @@
+import java.util.*;
+
+class SinglyLinkedList {
+    private static class ListNode1 {
+        int val;
+        ListNode1 next;
+
+        ListNode1(int val) {
+            this.val = val;
+            this.next = null;
+        }
+    }
+
+    private ListNode1 head;
+
+    public void insert(int val) {
+        ListNode1 newNode = new ListNode1(val);
+        if (head == null) {
+            head = newNode;
+        } else {
+            ListNode1 current = head;
+            while (current.next != null) {
+                current = current.next;
+            }
+            current.next = newNode;
+        }
+    }
+
+    public void insertAtPosition(int val, int position) {
+        ListNode1 newNode = new ListNode1(val);
+        if (position == 0) {
+            newNode.next = head;
+            head = newNode;
+            return;
+        }
+
+        ListNode1 current = head;
+        for (int i = 0; i < position - 1 && current != null; i++) {
+            current = current.next;
+        }
+
+        if (current != null) {
+            newNode.next = current.next;
+            current.next = newNode;
+        } else {
+            System.out.println("Position out of bounds");
+        }
+    }
+
+    public void display() {
+        ListNode1 current = head;
+        while (current != null) {
+            System.out.print(current.val + " -> ");
+            current = current.next;
+        }
+        System.out.println("null");
+    }
+
+    public static void main(String[] args) {
+        SinglyLinkedList list = new SinglyLinkedList();
+        list.insert(10);
+        list.insert(20);
+        list.insert(30);
+        list.display();
+        list.insertAtPosition(15, 1);
+        list.display();
+        list.insertAtPosition(5, 0);
+        list.display();
+        list.insertAtPosition(40, 10);
+        list.display();
+    }
+}
